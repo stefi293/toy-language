@@ -81,4 +81,19 @@ class ControllerTest {
         assertTrue(0 <= a && a < b && b < c && c < d,
                 "Log file is missing sections or they are in the wrong order.");
     }
+
+    @Test
+    void logFileContainsTheFiveSectionsInOrder() throws Exception {
+        run(Examples.EX1);
+        String log = Files.readString(dir.resolve("log.txt"));
+
+        int a = log.indexOf("ExeStack:");
+        int b = log.indexOf("SymTable:");
+        int c = log.indexOf("Out:");
+        int d = log.indexOf("FileTable:");
+        int e = log.indexOf("Heap:");
+
+        assertTrue(0 <= a && a < b && b < c && c < d && d < e,
+                "Log file is missing sections or they are in the wrong order.");
+    }
 }
