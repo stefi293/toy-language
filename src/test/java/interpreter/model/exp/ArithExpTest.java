@@ -4,6 +4,7 @@ import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyHeap;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.IValue;
@@ -32,25 +33,25 @@ class ArithExpTest {
     void additionAndMultiplicationWork() throws MyException {
         // 2 + 3 * 5 = 17
         IExp expr = new ArithExp(ArithOp.ADD, num(2), new ArithExp(ArithOp.MUL, num(3), num(5)));
-        assertEquals(new IntValue(17), expr.eval(symTable));
+        assertEquals(new IntValue(17), expr.eval(symTable, new MyHeap()));
     }
 
     @Test
     void divisionByZeroThrowsException() {
         IExp expr = new ArithExp(ArithOp.DIV, num(10), num(0));
-        var ex = assertThrows(ExpressionException.class, () -> expr.eval(symTable));
+        var ex = assertThrows(ExpressionException.class, () -> expr.eval(symTable, new MyHeap()));
         assertEquals("Division by zero", ex.getMessage());
     }
 
     @Test
     void nonIntegerOperandThrowsException() {
         IExp expr = new ArithExp(ArithOp.ADD, num(2), bool(true));
-        assertThrows(ExpressionException.class, () -> expr.eval(symTable));
+        assertThrows(ExpressionException.class, () -> expr.eval(symTable, new MyHeap()));
     }
 
     @Test
     void undefinedVariableThrowsException() {
         IExp expr = new VarExp("x");
-        assertThrows(ExpressionException.class, () -> expr.eval(symTable));
+        assertThrows(ExpressionException.class, () -> expr.eval(symTable, new MyHeap()));
     }
 }

@@ -21,7 +21,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         if (!(symTable.lookup(varName).getType() instanceof IntType)) {
             throw new StatementException("readFile: variable " + varName + " is not of type int");
         }
-        if (!(exp.eval(symTable) instanceof StringValue fileName)) {
+        if (!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue fileName)) {
             throw new StatementException("readFile: " + exp + " does not evaluate to a string");
         }
         var fileTable = state.getFileTable();

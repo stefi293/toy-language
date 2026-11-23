@@ -3,18 +3,19 @@ package interpreter.model.exp;
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.IHeap;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 
 public record ArithExp(ArithOp op, IExp left, IExp right) implements IExp {
     @Override
-    public IValue eval(IDictionary<String, IValue> symTable) throws MyException {
-        IValue v1 = left.eval(symTable);
+    public IValue eval(IDictionary<String, IValue> symTable, IHeap heap) throws MyException {
+        IValue v1 = left.eval(symTable, heap);
         if (!v1.getType().equals(new interpreter.model.type.IntType())) {
             throw new ExpressionException("First operand of arithmetic expression is not an integer");
         }
 
-        IValue v2 = right.eval(symTable);
+        IValue v2 = right.eval(symTable, heap);
         if (!v2.getType().equals(new interpreter.model.type.IntType())) {
             throw new ExpressionException("Second operand of arithmetic expression is not an integer");
         }
