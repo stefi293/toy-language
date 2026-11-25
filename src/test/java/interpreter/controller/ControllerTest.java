@@ -8,13 +8,17 @@ import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.stmt.NopStmt;
+import interpreter.model.type.IntType;
+import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
+import interpreter.model.value.RefValue;
 import interpreter.repository.Repository;
 import interpreter.view.Examples;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
 import java.nio.file.Files;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -95,5 +99,51 @@ class ControllerTest {
 
         assertTrue(0 <= a && a < b && b < c && c < d && d < e,
                 "Log file is missing sections or they are in the wrong order.");
+    }
+
+    @Test
+    void ex6AllocatesNestedReferencesAndPrintsThem() throws MyException {
+        PrgState state = run(Examples.EX6);
+
+        assertEquals(
+                List.of(new RefValue(1, new IntType()), new RefValue(2, new RefType(new IntType()))),
+                state.getOut().toList()
+        );
+        assertEquals(new IntValue(20), state.getHeap().get(1));
+        assertEquals(new RefValue(1, new IntType()), state.getHeap().get(2));
+        assertEquals(new RefValue(1, new IntType()), state.getSymTable().lookup("v"));
+        assertEquals(new RefValue(2, new RefType(new IntType())), state.getSymTable().lookup("a"));
+    }
+
+    @Test
+    void ex7ReadsSingleAndNestedHeapReferences() throws MyException {
+        PrgState state = run(Examples.EX7);
+
+        assertEquals(List.of(new IntValue(20), new IntValue(25)), state.getOut().toList());
+    }
+
+    @Test
+    void ex8ModifiesHeapLocationWithWriteHeap() throws MyException {
+        PrgState state = run(Examples.EX8);
+
+        assertEquals(List.of(new IntValue(20), new IntValue(35)), state.getOut().toList());
+        assertEquals(new IntValue(30), state.getHeap().get(1));
+    }
+
+    @Test
+    void ex9PreservesIndirectlyReachableAddressWithSafeGarbageCollector() throws MyException {
+        PrgState state = run(Examples.EX9);
+
+        assertEquals(List.of(new IntValue(20)), state.getOut().toList());
+    }
+
+    @Test
+    void ex10ExecutesWhileLoopCountdown() throws MyException {
+        PrgState state = run(Examples.EX10);
+
+        assertEquals(
+                List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0)),
+                state.getOut().toList()
+        );
     }
 }
