@@ -11,45 +11,45 @@ public class MyHeap implements IHeap {
     private int nextFree = 1;
 
     @Override
-    public int allocate(IValue value) {
+    public synchronized int allocate(IValue value) {
         int address = nextFree++;
         heap.put(address, value);
         return address;
     }
 
     @Override
-    public IValue get(int address) throws ADTException {
+    public synchronized IValue get(int address) throws ADTException {
         if (!heap.containsKey(address)) {
-            throw new ADTException("Address " + address + " is not defined in the heap");
+            throw new ADTException("Invalid heap address: " + address);
         }
         return heap.get(address);
     }
 
     @Override
-    public void update(int address, IValue value) throws ADTException {
+    public synchronized void update(int address, IValue value) throws ADTException {
         if (!heap.containsKey(address)) {
-            throw new ADTException("Address " + address + " is not defined in the heap");
+            throw new ADTException("Invalid heap address: " + address);
         }
         heap.put(address, value);
     }
 
     @Override
-    public boolean isDefined(int address) {
+    public synchronized boolean isDefined(int address) {
         return heap.containsKey(address);
     }
 
     @Override
-    public Map<Integer, IValue> getContent() {
-        return Map.copyOf(heap);
+    public synchronized Map<Integer, IValue> getContent() {
+        return new HashMap<>(heap);
     }
 
     @Override
-    public void setContent(Map<Integer, IValue> content) {
-        heap = new HashMap<>(content);
+    public synchronized void setContent(Map<Integer, IValue> newContent) {
+        this.heap = new HashMap<>(newContent);
     }
 
     @Override
-    public String toString() {
+    public synchronized String toString() {
         return heap.toString();
     }
 }

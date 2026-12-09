@@ -67,4 +67,18 @@ class MyDictionaryTest {
         // Verifies the returned map is read-only (Map.copyOf)
         assertThrows(UnsupportedOperationException.class, () -> map.put("c", 3));
     }
+
+    @Test
+    void copyCreatesIndependentDictionary() throws ADTException {
+        IDictionary<String, Integer> original = new MyDictionary<>();
+        original.put("v", 10);
+
+        IDictionary<String, Integer> cloned = original.copy();
+        cloned.update("v", 32);
+        cloned.put("extra", 99);
+
+        assertEquals(10, original.lookup("v"));
+        assertFalse(original.isDefined("extra"));
+        assertEquals(32, cloned.lookup("v"));
+    }
 }
