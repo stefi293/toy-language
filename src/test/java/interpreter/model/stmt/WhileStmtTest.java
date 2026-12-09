@@ -28,7 +28,7 @@ class WhileStmtTest {
     @TempDir
     Path dir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -36,7 +36,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsZeroTimesWhenConditionIsInitiallyFalse() throws MyException {
+    void whileRunsZeroTimesWhenConditionIsInitiallyFalse() throws MyException, InterruptedException {
         IStmt program = new WhileStmt(
                 new ValueExp(new BoolValue(false)),
                 new PrintStmt(new ValueExp(new IntValue(1)))
@@ -47,7 +47,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsOnceWhenConditionBecomesFalseAfterFirstIteration() throws MyException {
+    void whileRunsOnceWhenConditionBecomesFalseAfterFirstIteration() throws MyException, InterruptedException {
         IStmt program = new CompStmt(
                 new VarDeclStmt("flag", new BoolType()),
                 new CompStmt(
@@ -67,7 +67,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void whileRunsMultipleTimesUntilConditionIsFalse() throws MyException {
+    void whileRunsMultipleTimesUntilConditionIsFalse() throws MyException, InterruptedException {
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new IntType()),
                 new CompStmt(
