@@ -59,14 +59,15 @@ class ControllerTest {
 
     @Test
     void oneStepOnEmptyStackThrowsException() {
-        PrgState state = PrgState.of( new NopStmt());
-        Controller ctrl = new Controller(new Repository(state, "log.txt"), false);
+        PrgState state = PrgState.of(new NopStmt());
 
         try {
             // Pop the initial NopStmt to empty the stack
-            ctrl.oneStep(state);
+            state.oneStep();
+            assertFalse(state.isNotCompleted());
+
             // The stack is now empty, so calling oneStep again should throw
-            assertThrows(StatementException.class, () -> ctrl.oneStep(state));
+            assertThrows(StatementException.class, state::oneStep);
         } catch (MyException e) {
             fail("The first valid step should not have thrown an exception.");
         }

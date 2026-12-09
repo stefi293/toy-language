@@ -16,31 +16,15 @@ public class Controller {
         this.displayFlag = displayFlag;
     }
 
-    public PrgState oneStep(PrgState state) throws MyException {
-        IStack<IStmt> stack = state.getExeStack();
-        if (stack.isEmpty()) {
-            throw new StatementException("Program state stack is empty");
-        }
-        IStmt crtStmt = stack.pop();
-        crtStmt.execute(state);
-        return state;
-    }
-
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
-        while (!prg.getExeStack().isEmpty()) {
+        while (prg.isNotCompleted()) {
             repo.logPrgStateExec();
-            oneStep(prg);
+            prg.oneStep();
             repo.logPrgStateExec();
             prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
                     GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()));
-            repo.logPrgStateExec();
-            display(prg);
-        }
-
-        while (!prg.getExeStack().isEmpty()) {
-            oneStep(prg);
             repo.logPrgStateExec();
             display(prg);
         }
