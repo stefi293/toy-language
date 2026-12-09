@@ -1,13 +1,21 @@
 package interpreter.model.stmt;
 
 import interpreter.model.PrgState;
+import interpreter.model.adt.IStack;
 
-public record CompStmt(IStmt first, IStmt second) implements IStmt { // S1
+import java.util.Optional;
+
+public record CompStmt(IStmt first, IStmt second) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) {
-        state.getExeStack().push(second);
-        state.getExeStack().push(first);
-        return state;
+    public Optional<PrgState> execute(PrgState state) {
+        IStack<IStmt> stack = state.getExeStack();
+        stack.push(second);
+        stack.push(first);
+        return Optional.empty();
     }
-    @Override public String toString() { return "(" + first + "; " + second + ")"; }
+
+    @Override
+    public String toString() {
+        return "(" + first + "; " + second + ")";
+    }
 }

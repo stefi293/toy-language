@@ -96,4 +96,13 @@ class StmtTest {
         IStmt ifStmt = new IfStmt(new ValueExp(new IntValue(10)), new NopStmt(), new NopStmt());
         assertThrows(StatementException.class, () -> ifStmt.execute(state));
     }
+
+    @Test
+    void standardStatementsReturnOptionalEmpty() throws MyException {
+        PrgState state = PrgState.of(new NopStmt());
+        assertTrue(new NopStmt().execute(state).isEmpty());
+        assertTrue(new VarDeclStmt("x", new IntType()).execute(state).isEmpty());
+        assertTrue(new AssignStmt("x", new ValueExp(new IntValue(5))).execute(state).isEmpty());
+        assertTrue(new PrintStmt(new VarExp("x")).execute(state).isEmpty());
+    }
 }

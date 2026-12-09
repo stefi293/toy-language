@@ -8,9 +8,11 @@ import interpreter.model.type.BoolType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 
+import java.util.Optional;
+
 public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue condVal = cond.eval(state.getSymTable(), state.getHeap());
 
         if (!condVal.getType().equals(new BoolType())) {
@@ -23,7 +25,7 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
             state.getExeStack().push(elseS);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
